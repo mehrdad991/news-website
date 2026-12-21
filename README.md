@@ -8,7 +8,7 @@ I built this as a personal project to practice a complete web application end to
 
 Clone the repository and double-click **`run.bat`**. That's the whole setup.
 
-The script checks for the .NET SDK, creates your first admin account with a strong random password, and shows that password once so you can save it. Then it starts the site and opens your browser at `http://localhost:5274`. In Development the app creates the LocalDB database from its migrations by itself, so there's no `Update-Database` step and nothing to type into user-secrets.
+The script checks for the .NET SDK, creates your first admin account with a strong random password, and shows that password once so you can save it. Then it starts the site and opens your browser at `http://localhost:5274`. In Development the app creates the LocalDB database from its migrations by itself, so there's no `Update-Database` step and nothing to type into user-secrets. It also fills a completely empty database with a few sample articles and comments, clearly illustrative explainers rather than real reporting, so the home page, search, categories and dashboard have something to show on the first run. Delete or replace them from the admin panel whenever you like. The seeder only ever runs into a completely empty articles table, so it never touches articles of your own, although deleting every last article and restarting in Development will bring the samples back.
 
 Running it again later won't reset anything: the script reuses the admin you already have and never prints a new password. You still need the .NET 8 SDK (or newer) and SQL Server LocalDB, both of which come with Visual Studio, and the script tells you plainly if either one is missing.
 
@@ -51,7 +51,7 @@ The data model has three entities: `User`, `NewsArticle` and `Comment`. Username
 ```
 News/
   Controllers/   Home, News, Account, Admin, Comment
-  Data/          ApplicationDbContext and the admin seeder
+  Data/          ApplicationDbContext, the admin seeder and the sample-content seeder
   Models/        User, NewsArticle, Comment and the login/register view models
   Migrations/    EF Core migration for the initial schema
   Views/         Razor views, grouped by controller
@@ -107,7 +107,7 @@ Then start the site:
 dotnet run
 ```
 
-The development profile serves it at `https://localhost:7158`, with `http://localhost:5274` alongside it. Sign in with the admin you configured and you'll land on the dashboard, where you can publish the first article. The site starts empty on purpose, since I didn't want fake articles in the migration.
+The development profile serves it at `https://localhost:7158`, with `http://localhost:5274` alongside it. Sign in with the admin you configured and you'll land on the dashboard. In Development, an empty database gets sample articles and comments at startup (`Data/SampleDataSeeder.cs`), attributed to your admin, with cover illustrations kept locally in `wwwroot/images/sample` so nothing depends on the internet. I kept them out of the migration on purpose: the seeder runs only in Development, only when the articles table is completely empty, and it skips itself when no user is configured yet, so Production and existing databases never see it. The comments come from a sample reader account whose password is random bytes that get hashed and thrown away, so nobody can sign in with it.
 
 ## Notes and limits
 

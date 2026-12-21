@@ -52,6 +52,13 @@ if (app.Environment.IsDevelopment())
 // variables) when those settings exist. Without them this does nothing.
 await AdminSeeder.SeedAsync(app.Services);
 
+// Development only, and only into a completely empty articles table, so a
+// fresh clone shows a working site instead of a blank home page.
+if (app.Environment.IsDevelopment())
+{
+    await SampleDataSeeder.SeedAsync(app.Services);
+}
+
 
 if (!app.Environment.IsDevelopment())
 {

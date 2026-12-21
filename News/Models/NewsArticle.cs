@@ -17,7 +17,7 @@ namespace News.Models
         public string Content { get; set; } = string.Empty;
 
         [StringLength(500)]
-        [Url(ErrorMessage = "Image URL must be a valid URL")]
+        [ImageUrl(ErrorMessage = "Image URL must be a valid URL or a local path such as /images/example.jpg")]
         public string? ImageUrl { get; set; }
 
         [StringLength(50)]
