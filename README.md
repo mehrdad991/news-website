@@ -4,6 +4,16 @@ A news publishing website built with ASP.NET Core MVC. Visitors can browse, sear
 
 I built this as a personal project to practice a complete web application end to end: database design, authentication, authorization, CRUD and server-rendered views.
 
+## Screenshots
+
+The home page, with the sample articles Development seeds into an empty database:
+
+![Home page with the latest articles](docs/screenshots/home.png)
+
+The admin dashboard, with totals for articles, users and comments and the most recent posts:
+
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
+
 ## Quick start (Windows)
 
 Clone the repository and double-click **`run.bat`**. That's the whole setup.
