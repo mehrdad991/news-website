@@ -1,0 +1,66 @@
+﻿@model IEnumerable<News.Models.NewsArticle>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">رجایی نیوز</h1>
+    <p class="lead">Stay updated with the latest news from around the world</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <a asp-controller="News" asp-action="Index" class="btn btn-primary btn-lg">
+            <i class="fas fa-newspaper"></i> تمام اخبار
+        </a>
+    </div>
+</div>
+
+<h2 class="mb-4"><i class="fas fa-fire"></i> آخرین اخبار</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Title" style="height: 250px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 250px;">
+                            <i class="fas fa-image fa-5x text-white"></i>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-2">@(item.Category ?? "General")</span>
+                        <h5 class="card-title">@item.Title</h5>
+                        <p class="card-text">
+                            @(item.Content.Length > 150 ? item.Content.Substring(0, 150) + "..." : item.Content)
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-user"></i> @item.Author?.Username<br>
+                                <i class="fas fa-calendar"></i> @item.CreatedDate.ToString("MMM dd, yyyy")
+                            </small>
+                            <a asp-controller="News" asp-action="Details" asp-route-id="@item.NewsId" class="btn btn-sm btn-outline-primary">
+                                Read More <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> No news articles available yet.
+    </div>
+}

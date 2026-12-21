@@ -1,0 +1,78 @@
+@model IEnumerable<News.Models.NewsArticle>
+@{
+    ViewData["Title"] = "All News";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1><i class="fas fa-newspaper"></i> All News Articles</h1>
+    </div>
+</div>
+
+<form asp-action="Index" method="get">
+    <div class="row mb-4">
+        <div class="col-md-8 d-flex">
+            <input type="text" name="search" class="form-control me-2" placeholder="Search news..." value="@ViewBag.SearchTerm">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Search
+            </button>
+        </div>
+        <div class="col-md-4">
+            <select name="category" class="form-select" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (var category in ViewBag.Categories)
+                    {
+                        <option value="@category" selected="@(category == ViewBag.SelectedCategory)">@category</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+</form>
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm hover-shadow">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Title" style="height: 200px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-newspaper fa-4x text-white"></i>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <span class="badge bg-info mb-2">@(item.Category ?? "General")</span>
+                        <h5 class="card-title">@item.Title</h5>
+                        <p class="card-text">
+                            @(item.Content.Length > 100 ? item.Content.Substring(0, 100) + "..." : item.Content)
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="fas fa-eye"></i> @item.ViewCount views
+                            </small>
+                            <a asp-action="Details" asp-route-id="@item.NewsId" class="btn btn-sm btn-primary">
+                                Read More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i> No news articles found.
+    </div>
+}
