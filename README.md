@@ -4,6 +4,16 @@ A news publishing website built with ASP.NET Core MVC. Visitors can browse, sear
 
 I built this as a personal project to practice a complete web application end to end: database design, authentication, authorization, CRUD and server-rendered views.
 
+## Quick start (Windows)
+
+Clone the repository and double-click **`run.bat`**. That's the whole setup.
+
+The script checks for the .NET SDK, creates your first admin account with a strong random password, and shows that password once so you can save it. Then it starts the site and opens your browser at `http://localhost:5274`. In Development the app creates the LocalDB database from its migrations by itself, so there's no `Update-Database` step and nothing to type into user-secrets.
+
+Running it again later won't reset anything: the script reuses the admin you already have and never prints a new password. You still need the .NET 8 SDK (or newer) and SQL Server LocalDB, both of which come with Visual Studio, and the script tells you plainly if either one is missing.
+
+The manual steps further down do exactly the same things by hand, if you'd rather see each piece.
+
 ## Features
 
 **For readers**
@@ -68,7 +78,7 @@ dotnet restore
 
 ### 2. Database and migrations
 
-Create the database from the included migration. If you don't have the EF Core tools yet, install them first:
+You can skip this step in Development, because the app applies the included migration itself when it starts. Production deliberately doesn't do that, since migrating a live database should be a deployment decision. To create the database by hand anyway, install the EF Core tools if you don't have them yet:
 
 ```bash
 dotnet tool install --global dotnet-ef
@@ -77,7 +87,7 @@ dotnet ef database update
 
 ### 3. Creating the admin account
 
-No admin username or password lives in the code. On startup the app reads an `AdminUser` section from configuration and creates that account once, hashing the password with BCrypt. If the settings are missing it simply starts without an admin, so set them before your first run.
+No admin username or password lives in the code. On startup the app reads an `AdminUser` section from configuration and creates that account once, hashing the password with BCrypt. If the settings are missing it simply starts without an admin. `run.bat` fills them in for you with a random password; the commands below are for doing it yourself.
 
 In development, user-secrets keep the values out of the repository:
 
