@@ -2,7 +2,7 @@
 
 A news publishing website built with ASP.NET Core MVC. Visitors can browse, search and read articles by category, registered users can comment on them, and an admin manages all the content from a dashboard.
 
-I built this as a personal project to practice a complete web application end to end: database design, authentication, authorization, CRUD and server-rendered views.
+I built this as a personal project. It covers authentication, authorization, CRUD and server-rendered views over a SQL Server database.
 
 ## Screenshots
 
